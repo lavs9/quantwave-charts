@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QuantWave Charts Demo</title>
+    <style>
+      body {
+        margin: 0;
+        background: #0b0f17;
+        color: #e2e8f0;
+        font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+      }
+      header {
+        padding: 12px 20px;
+        border-bottom: 1px solid #1e293b;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      header h1 {
+        font-size: 16px;
+        margin: 0;
+      }
+      #chart {
+        width: 100%;
+        height: 440px;
+      }
+      #subpane {
+        width: 100%;
+        height: 180px;
+        border-top: 1px solid #1e293b;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>QuantWave Charts (@quantwave/charts + Lightweight Charts)</h1>
+      <span id="status">Sample OHLC + EMA overlay + momentum histogram</span>
+    </header>
+    <div id="chart"></div>
+    <div id="subpane"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
