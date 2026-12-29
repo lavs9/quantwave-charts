@@ -9,7 +9,30 @@
     "url": "https://github.com/lavs9/quantwave-charts.git",
     "directory": "packages/charts"
   },
+  "homepage": "https://github.com/lavs9/quantwave-charts#readme",
+  "bugs": {
+    "url": "https://github.com/lavs9/quantwave-charts/issues"
+  },
+  "keywords": [
+    "trading",
+    "charts",
+    "lightweight-charts",
+    "uplot",
+    "echarts",
+    "technical-analysis",
+    "indicators",
+    "wasm",
+    "quantwave"
+  ],
   "sideEffects": false,
+  "peerDependencies": {
+    "@quantwave/wasm": ">=0.14.1"
+  },
+  "peerDependenciesMeta": {
+    "@quantwave/wasm": {
+      "optional": true
+    }
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",

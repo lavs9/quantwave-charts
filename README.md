@@ -25,17 +25,26 @@ pnpm dev
 
 ## Using with `@quantwave/wasm`
 
-Once `@quantwave/wasm` is installed from npm (or linked from `quantwave/target/wasm-pkg`), pass `evalBatch()` `Float64Array` outputs directly into the adapters:
+`@quantwave/wasm` is published on npm (built with `wasm-pack --target bundler`). Pass `evalBatch()` `Float64Array` outputs directly into the adapters:
 
 ```ts
-import init, { SuperTrend, metadata } from "@quantwave/wasm";
+import { SuperTrend, metadata } from "@quantwave/wasm";
 import { groupByPane, parseMetadata, toSuperTrendSeries } from "@quantwave/charts";
 
-await init();
 const panes = groupByPane(parseMetadata(metadata()));
 const st = new SuperTrend(10, 3.0);
-const series = toSuperTrendSeries(times, st.evalBatch(highs, lows, closes));
+try {
+  const series = toSuperTrendSeries(times, st.evalBatch(highs, lows, closes));
+} finally {
+  st.free();
+}
 ```
+
+With Vite, enable [`vite-plugin-wasm`](https://www.npmjs.com/package/vite-plugin-wasm) and `build: { target: "esnext" }` (see `apps/demo/vite.config.ts`).
+
+## Releases
+
+Tagged releases (`v*`) run [`.github/workflows/release.yml`](.github/workflows/release.yml), which builds, typechecks, tests, and publishes `@quantwave/charts` to npm via OIDC Trusted Publishing with provenance, then creates a GitHub Release.
 
 ## License
 
