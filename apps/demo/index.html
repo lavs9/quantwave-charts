@@ -5,6 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>QuantWave Charts Demo</title>
     <style>
+      :root {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
       body {
         margin: 0;
         background: #0b0f17;
@@ -15,6 +21,8 @@
         padding: 12px 20px;
         border-bottom: 1px solid #1e293b;
         display: flex;
+        flex-wrap: wrap;
+        gap: 10px 18px;
         justify-content: space-between;
         align-items: center;
       }
@@ -22,24 +30,154 @@
         font-size: 16px;
         margin: 0;
       }
+      #status {
+        font-size: 12px;
+        color: #94a3b8;
+        font-variant-numeric: tabular-nums;
+      }
+      .toolbar {
+        padding: 8px 20px;
+        border-bottom: 1px solid #1e293b;
+        background: #0f1623;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 14px;
+        align-items: center;
+        font-size: 13px;
+      }
+      .toolbar label {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        cursor: pointer;
+        user-select: none;
+      }
+      .toolbar select,
+      .toolbar button {
+        background: #1e293b;
+        color: #e2e8f0;
+        border: 1px solid #334155;
+        border-radius: 6px;
+        padding: 4px 10px;
+        font-size: 12px;
+        cursor: pointer;
+      }
+      .toolbar button:hover {
+        background: #334155;
+      }
+      .toolbar button.primary {
+        background: #0ea5e9;
+        color: #0b0f17;
+        border-color: #0ea5e9;
+        font-weight: 600;
+      }
+      .toolbar button.primary:hover {
+        background: #38bdf8;
+      }
+      .spacer {
+        flex: 1;
+      }
       #chart {
         width: 100%;
-        height: 440px;
+        height: 430px;
       }
       #subpane {
         width: 100%;
-        height: 180px;
+        height: 170px;
         border-top: 1px solid #1e293b;
+      }
+      #tick-log {
+        padding: 6px 20px;
+        border-top: 1px solid #1e293b;
+        font-size: 12px;
+        color: #94a3b8;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      #catalog {
+        display: none;
+        padding: 14px 20px;
+        border-top: 1px solid #1e293b;
+        background: #0f1623;
+      }
+      #catalog.open {
+        display: block;
+      }
+      #catalog-search {
+        width: 100%;
+        max-width: 360px;
+        background: #0b0f17;
+        color: #e2e8f0;
+        border: 1px solid #334155;
+        border-radius: 6px;
+        padding: 6px 10px;
+        font-size: 13px;
+        margin-bottom: 10px;
+      }
+      .catalog-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 8px;
+        max-height: 260px;
+        overflow-y: auto;
+      }
+      .catalog-item {
+        background: #0b0f17;
+        border: 1px solid #1e293b;
+        border-radius: 6px;
+        padding: 8px 10px;
+        font-size: 12px;
+      }
+      .catalog-item strong {
+        color: #e2e8f0;
+      }
+      .badge {
+        display: inline-block;
+        padding: 1px 6px;
+        border-radius: 999px;
+        font-size: 10px;
+        margin-left: 6px;
+      }
+      .badge.overlay {
+        background: rgba(56, 189, 248, 0.15);
+        color: #38bdf8;
+      }
+      .badge.subpane {
+        background: rgba(167, 139, 250, 0.15);
+        color: #a78bfa;
       }
     </style>
   </head>
   <body>
     <header>
-      <h1>QuantWave Charts (@quantwave/charts + Lightweight Charts)</h1>
+      <h1>QuantWave Charts (@quantwave/charts + @quantwave/wasm)</h1>
       <span id="status">Loading @quantwave/wasm...</span>
     </header>
+    <div class="toolbar">
+      <label>
+        Bars:
+        <select id="bar-count">
+          <option value="240" selected>240</option>
+          <option value="1000">1,000</option>
+          <option value="10000">10,000</option>
+        </select>
+      </label>
+      <label><input type="checkbox" id="toggle-st" checked /> SuperTrend(10,3)</label>
+      <label><input type="checkbox" id="toggle-ema" checked /> EMA(20)</label>
+      <label><input type="checkbox" id="toggle-bb" /> BBands(20,2,2)</label>
+      <label><input type="checkbox" id="toggle-markers" checked /> BOS &amp; Harmonics</label>
+      <label><input type="checkbox" id="toggle-rsi" checked /> RSI(14)</label>
+      <span class="spacer"></span>
+      <button id="btn-preview" type="button">Simulate Tick (preview)</button>
+      <button id="btn-commit" class="primary" type="button">Close Bar (next)</button>
+      <button id="btn-catalog" type="button">Indicator Catalog</button>
+    </div>
     <div id="chart"></div>
     <div id="subpane"></div>
+    <div id="tick-log">Ready — click "Simulate Tick (preview)" to test non-mutating intra-candle updates, or "Close Bar (next)" to commit.</div>
+    <section id="catalog">
+      <input id="catalog-search" type="search" placeholder="Search 201 WASM indicators (e.g. rsi, ehlers, harmonic)..." />
+      <div id="catalog-grid" class="catalog-grid"></div>
+    </section>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

@@ -44,8 +44,8 @@ pnpm add @quantwave/charts @quantwave/wasm
   - **WASM buffer & metadata helpers:** `unpackFlatFloat64`, `parseMetadata`, `groupByPane`
 - **`apps/demo` (`@quantwave/demo`)** — Live Vite 6 + Lightweight Charts demo running `SuperTrend`, `Ema`, `Rsi`, `MarketStructure`, and `HarmonicScanner` via `@quantwave/wasm`.
 - **`examples/`** — Copy-paste recipes covering Lightweight Charts, live `preview()`/`next()` streaming, uPlot, ECharts, Renko/Kagi, metadata-driven indicator pickers, and Web Worker offloading.
-- **`docs/`** — [Integration Recipes](docs/recipes.md) and [Performance & Comparison](docs/performance.md).
-- **`skills/quantwave-charts/`** — Installable [Agent Skill](skills/quantwave-charts/SKILL.md) teaching coding agents the flat stride layouts, memory lifecycle, warmup traps, and bundler rules.
+- **`docs/`** — [API Reference](docs/api.md), [Integration Recipes](docs/recipes.md), and [Performance & Comparison](docs/performance.md).
+- **`skills/quantwave-charts/`** — Installable [Agent Skill](skills/quantwave-charts/SKILL.md) (+ [PITFALLS.md](skills/quantwave-charts/PITFALLS.md)) teaching coding agents the flat stride layouts, memory lifecycle, warmup traps, and bundler rules.
 
 ## Quick Start
 

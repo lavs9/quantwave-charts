@@ -9,6 +9,8 @@ description: Browser/TypeScript charting integration with @quantwave/wasm (201 R
 
 References:
 - Integration patterns & bundler configs → [../../docs/recipes.md](../../docs/recipes.md)
+- Complete API reference → [../../docs/api.md](../../docs/api.md)
+- Detailed silent traps → [PITFALLS.md](PITFALLS.md)
 - Measured benchmarks & bundle breakdown → [../../docs/performance.md](../../docs/performance.md)
 - Standalone examples → [../../examples/README.md](../../examples/README.md)
 
