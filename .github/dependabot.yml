@@ -6,6 +6,9 @@ updates:
       interval: "cron"
       cronjob: "0 4 1,15 * *"
     open-pull-requests-limit: 3
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       npm-dependencies:
         patterns: ["*"]

@@ -20,7 +20,15 @@ import {
   indicatorCount,
   metadata,
 } from "@quantwave/wasm";
-import { createChart, LineStyle, type SeriesMarker, type Time } from "lightweight-charts";
+import {
+  CandlestickSeries,
+  createChart,
+  createSeriesMarkers,
+  LineSeries,
+  LineStyle,
+  type SeriesMarker,
+  type Time,
+} from "lightweight-charts";
 
 function generateBars(count: number): OhlcBar[] {
   const start = 1_735_689_600;
@@ -71,16 +79,29 @@ const mainChart = createChart(chartEl, {
   layout: { background: { color: "#0b0f17" }, textColor: "#cbd5e1" },
   grid: { vertLines: { color: "#1e293b" }, horzLines: { color: "#1e293b" } },
 });
-const candles = mainChart.addCandlestickSeries();
-const stUp = mainChart.addLineSeries({ color: "#22c55e", lineWidth: 2, priceLineVisible: false });
-const stDown = mainChart.addLineSeries({ color: "#ef4444", lineWidth: 2, priceLineVisible: false });
-const emaSeries = mainChart.addLineSeries({ color: "#38bdf8", lineWidth: 2, priceLineVisible: false });
-const bbUpper = mainChart.addLineSeries({
+const candles = mainChart.addSeries(CandlestickSeries);
+const candleMarkers = createSeriesMarkers(candles, []);
+const stUp = mainChart.addSeries(LineSeries, {
+  color: "#22c55e",
+  lineWidth: 2,
+  priceLineVisible: false,
+});
+const stDown = mainChart.addSeries(LineSeries, {
+  color: "#ef4444",
+  lineWidth: 2,
+  priceLineVisible: false,
+});
+const emaSeries = mainChart.addSeries(LineSeries, {
+  color: "#38bdf8",
+  lineWidth: 2,
+  priceLineVisible: false,
+});
+const bbUpper = mainChart.addSeries(LineSeries, {
   color: "rgba(148,163,184,0.5)",
   lineWidth: 1,
   priceLineVisible: false,
 });
-const bbLower = mainChart.addLineSeries({
+const bbLower = mainChart.addSeries(LineSeries, {
   color: "rgba(148,163,184,0.5)",
   lineWidth: 1,
   priceLineVisible: false,
@@ -90,7 +111,7 @@ const subChart = createChart(subEl, {
   layout: { background: { color: "#0b0f17" }, textColor: "#cbd5e1" },
   grid: { vertLines: { color: "#1e293b" }, horzLines: { color: "#1e293b" } },
 });
-const rsiSeries = subChart.addLineSeries({ color: "#a78bfa", lineWidth: 2 });
+const rsiSeries = subChart.addSeries(LineSeries, { color: "#a78bfa", lineWidth: 2 });
 rsiSeries.createPriceLine({
   price: 70,
   color: "#ef5350",
@@ -203,7 +224,7 @@ function applyToggles() {
   emaSeries.applyOptions({ visible: toggleEma.checked });
   bbUpper.applyOptions({ visible: toggleBb.checked });
   bbLower.applyOptions({ visible: toggleBb.checked });
-  candles.setMarkers(toggleMarkers.checked ? lastMarkers : []);
+  candleMarkers.setMarkers(toggleMarkers.checked ? lastMarkers : []);
   subEl.style.display = toggleRsi.checked ? "block" : "none";
 
   statusEl.textContent =

@@ -34,13 +34,17 @@ const vals = ema.evalBatch(closes);
 
 Keep one instance **per `(symbol, timeframe, indicator, params)`** when streaming live bars.
 
-## 3. TradingView Lightweight Charts (Full Multi-Pane + Markers)
+## 3. TradingView Lightweight Charts (v5 & v4 Multi-Pane + Markers)
 
-See [`examples/lightweight-charts.ts`](../examples/lightweight-charts.ts) and [`apps/demo/src/main.ts`](../apps/demo/src/main.ts). Key rules:
+`@quantwave/charts` adapters emit plain `{ time, value }` / marker objects compatible with **both** Lightweight Charts **v4 and v5**:
+- **v5 (default in `apps/demo`):** [`examples/lightweight-charts.ts`](../examples/lightweight-charts.ts) — uses `addSeries(CandlestickSeries)` / `addSeries(LineSeries, ...)` and `createSeriesMarkers(candles, markers)`.
+- **v4 (legacy reference):** [`examples/lightweight-charts-v4.ts`](../examples/lightweight-charts-v4.ts) — uses `addCandlestickSeries()` / `addLineSeries(...)` and `candles.setMarkers(markers)`.
+
+Key rules:
 
 - **Warmup values:** `@quantwave/wasm` emits `NaN` for warmup bars; `toLineData`, `toHistogramData`, `toSuperTrendSeries`, and `toBandData` automatically drop non-finite points so Lightweight Charts never throws.
 - **Regime-colored lines (`SuperTrend`):** Plot `stSeries.up` and `stSeries.down` as two separate `LineSeries` so uptrend and downtrend segments render green/red cleanly.
-- **Markers MUST be sorted ascending by `time`:** When merging `toMarketStructureMarkers` and `toHarmonicMarkers`, always call `.sort((a, b) => a.time - b.time)` before `candleSeries.setMarkers(...)`.
+- **Markers MUST be sorted ascending by `time`:** When merging `toMarketStructureMarkers` and `toHarmonicMarkers`, always call `.sort((a, b) => a.time - b.time)` before passing them to `createSeriesMarkers` (v5) or `setMarkers` (v4).
 - **Single-channel unpacking:** For `Macd` (`outputCount = 3`: `[macd, signal, hist]`), call `const [macd, signal, hist] = unpackFlatFloat64(flat, Macd.outputCount())`.
 
 ## 4. uPlot (High-Density Columnar Charts)
@@ -121,7 +125,7 @@ self.postMessage({ id, flat }, { transfer: [flat.buffer] });
 
 ## 8. Bundler & Framework Compatibility
 
-### Vite 5 / 6
+### Vite 5 / 6 / 8
 ```ts
 // vite.config.ts
 import { defineConfig } from "vite";

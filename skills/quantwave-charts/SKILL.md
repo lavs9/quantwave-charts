@@ -29,9 +29,9 @@ References:
 4. **Adapt outputs with `@quantwave/charts` helpers and respect strides.**
    Use `metadata()` + `groupByPane(parseMetadata(metadata()))` to place overlays vs subpanes automatically. Verify multi-output strides before slicing flat row-major arrays.
    *Done when:* warmup `NaN`s are skipped (Lightweight Charts) or converted to `null` (uPlot/ECharts).
-5. **Sort markers ascending by `time` (Lightweight Charts).**
-   Always `.sort((a, b) => a.time - b.time)` after merging `toMarketStructureMarkers` and `toHarmonicMarkers` before calling `setMarkers(...)`.
-   *Done when:* merged markers are strictly non-decreasing in timestamp order.
+5. **Sort markers ascending by `time` (Lightweight Charts v4 & v5).**
+   Always `.sort((a, b) => a.time - b.time)` after merging `toMarketStructureMarkers` and `toHarmonicMarkers`. In **v5**, pass them to `createSeriesMarkers(candles, markers)` (and add series via `addSeries(LineSeries, ...)` / `addSeries(CandlestickSeries)`). In **v4**, use `candles.setMarkers(markers)` and `addLineSeries(...)`.
+   *Done when:* merged markers are strictly non-decreasing in timestamp order and match the target Lightweight Charts major version.
 
 ## Flat Row-Major Stride Reference
 

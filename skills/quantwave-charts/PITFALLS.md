@@ -14,9 +14,10 @@ Rust structs allocated by `new SuperTrend(...)` live on the WASM linear memory h
 If you run `evalBatch()` on instance `A`, then construct a new instance `B` for live ticks, `B` starts cold and silently disagrees with history.
 - **Fix:** keep the **same** instance that executed `evalBatch()` for subsequent `preview()` and `next()` calls (see [`apps/demo/src/main.ts`](../../apps/demo/src/main.ts)).
 
-## 4. Unsorted Markers Crash or Drop in Lightweight Charts
+## 4. Unsorted Markers & v4 vs v5 API in Lightweight Charts
 Merging `toMarketStructureMarkers()` and `toHarmonicMarkers()` produces out-of-order timestamps.
-- **Fix:** always `.sort((a, b) => a.time - b.time)` before calling `series.setMarkers(...)`.
+- **Fix:** always `.sort((a, b) => a.time - b.time)` before calling `createSeriesMarkers(candles, markers)` (v5) or `candles.setMarkers(markers)` (v4).
+- **v5 vs v4:** `@quantwave/charts` adapters return plain objects compatible with both majors. Use [`examples/lightweight-charts.ts`](../../examples/lightweight-charts.ts) for v5 (`addSeries(LineSeries, ...)`) and [`examples/lightweight-charts-v4.ts`](../../examples/lightweight-charts-v4.ts) for v4 (`addLineSeries(...)`).
 
 ## 5. Multi-Input / Multi-Arg Surprises
 - `Bbands`: `new Bbands(period, nb_dev_up, nb_dev_dn)` (**3 args**, not 2).
